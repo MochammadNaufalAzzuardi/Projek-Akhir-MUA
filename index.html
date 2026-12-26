@@ -39,7 +39,13 @@
 
   <!-- App Shell (ditampilkan setelah login) -->
   <div id="app-shell" class="desktop-layout hidden">
-    <p>Workspace MUA Studio siap dibangun di tahap berikutnya.</p>
+    <div style="padding: 32px;">
+      <p>Login berhasil sebagai <strong id="current-user-name">-</strong> (<span id="current-user-role">-</span>).</p>
+      <p style="margin: 8px 0 16px;">Workspace lengkap akan dibangun di tahap berikutnya.</p>
+      <button type="button" id="btn-logout" class="btn-secondary">Keluar</button>
+    </div>
   </div>
+
+  <script src="js/auth.js"></script>
 </body>
 </html>

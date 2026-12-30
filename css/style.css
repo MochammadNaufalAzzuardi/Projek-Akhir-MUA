@@ -1,0 +1,109 @@
+/* Pengaturan dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f7;
+  color: #222;
+  font-size: 14px;
+}
+
+.sembunyi {
+  display: none !important;
+}
+
+/* Input dan tombol */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  margin-top: 10px;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.tombol {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tombol-utama {
+  background: #c25148;
+  color: #fff;
+}
+
+.tombol-garis {
+  background: #fff;
+  color: #333;
+  border: 1px solid #d4d4d8;
+}
+
+.penuh {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Halaman login */
+.layar-login,
+.layar-sementara {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kotak-login {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.kotak-login h1,
+.kotak-login h2 {
+  text-align: center;
+  color: #c25148;
+}
+
+.subjudul {
+  text-align: center;
+  color: #666;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.info-akun {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: center;
+  color: #666;
+}
+
+.teks-error {
+  margin-top: 10px;
+  padding: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+  font-size: 13px;
+}

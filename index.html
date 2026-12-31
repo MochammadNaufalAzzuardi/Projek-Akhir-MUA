@@ -30,13 +30,58 @@
     </div>
   </section>
 
-  <!-- Placeholder halaman utama (dilanjutkan di tahap berikutnya) -->
-  <div id="halaman-utama" class="layar-sementara sembunyi">
-    <div class="kotak-login">
-      <h2>Login Berhasil</h2>
-      <p class="subjudul">Masuk sebagai <b id="label-role">Admin</b></p>
+  <!-- Halaman utama aplikasi -->
+  <div id="halaman-utama" class="tata-letak sembunyi">
+    <!-- Menu samping -->
+    <aside class="sidebar">
+      <div class="merek">
+        <h2>MUA Studio</h2>
+        <p>Web Operasional</p>
+      </div>
+
+      <nav class="menu">
+        <button type="button" class="item-menu aktif" data-tab="jadwal">Jadwal Klien</button>
+        <button type="button" class="item-menu" data-tab="histori">Histori</button>
+        <button type="button" class="item-menu khusus-owner" data-tab="pengeluaran">Pengeluaran</button>
+        <button type="button" class="item-menu khusus-owner" data-tab="rekap">Rekap Bulanan</button>
+      </nav>
+
       <button type="button" id="tombol-keluar" class="tombol tombol-garis penuh">Keluar</button>
-    </div>
+    </aside>
+
+    <!-- Area isi -->
+    <main class="isi-utama">
+      <header class="kepala">
+        <h2 id="judul-halaman">Jadwal Klien</h2>
+        <div class="kepala-kanan">
+          <span id="label-role" class="badge badge-abu">Admin</span>
+        </div>
+      </header>
+
+      <section id="tab-jadwal" class="panel-tab aktif">
+        <div class="kartu">
+          <p>Halaman Jadwal Klien</p>
+        </div>
+      </section>
+
+      <section id="tab-histori" class="panel-tab">
+        <div class="kartu">
+          <p>Halaman Histori</p>
+        </div>
+      </section>
+
+      <section id="tab-pengeluaran" class="panel-tab khusus-owner">
+        <div class="kartu">
+          <p>Halaman Pengeluaran</p>
+        </div>
+      </section>
+
+      <section id="tab-rekap" class="panel-tab khusus-owner">
+        <div class="kartu">
+          <p>Halaman Rekap Bulanan</p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script src="js/data.js"></script>

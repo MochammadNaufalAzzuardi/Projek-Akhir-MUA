@@ -55,12 +55,53 @@
         <h2 id="judul-halaman">Jadwal Klien</h2>
         <div class="kepala-kanan">
           <span id="label-role" class="badge badge-abu">Admin</span>
+          <button type="button" id="tombol-tambah-jadwal" class="tombol tombol-utama">+ Tambah Jadwal</button>
         </div>
       </header>
 
       <section id="tab-jadwal" class="panel-tab aktif">
-        <div class="kartu">
-          <p>Halaman Jadwal Klien</p>
+        <div class="grid-ringkasan">
+          <div class="kartu">
+            <span>Total Jadwal</span>
+            <strong id="jumlah-jadwal">0</strong>
+          </div>
+          <div class="kartu">
+            <span>Estimasi Pemasukan</span>
+            <strong id="total-pemasukan-jadwal" class="teks-hijau">Rp 0</strong>
+          </div>
+          <div class="kartu">
+            <span>Status Lunas</span>
+            <strong id="jumlah-lunas">0</strong>
+          </div>
+        </div>
+
+        <div class="bar-filter">
+          <input type="text" id="cari-jadwal" placeholder="Cari klien atau layanan..." />
+          <select id="filter-status">
+            <option value="semua">Semua Status</option>
+            <option value="Lunas">Lunas</option>
+            <option value="DP">DP</option>
+            <option value="Belum Bayar">Belum Bayar</option>
+          </select>
+          <input type="month" id="filter-bulan-jadwal" />
+        </div>
+
+        <div class="kartu kotak-tabel">
+          <table class="tabel">
+            <thead>
+              <tr>
+                <th>Tanggal &amp; Jam</th>
+                <th>Klien</th>
+                <th>Layanan</th>
+                <th>Lokasi</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-jadwal"></tbody>
+          </table>
+          <p id="kosong-jadwal" class="teks-kosong sembunyi">Belum ada jadwal.</p>
         </div>
       </section>
 
@@ -84,7 +125,58 @@
     </main>
   </div>
 
+  <!-- Modal tambah/edit jadwal -->
+  <div id="modal-jadwal" class="modal sembunyi">
+    <div class="isi-modal">
+      <h3 id="judul-modal-jadwal">Tambah Jadwal</h3>
+      <form id="form-jadwal">
+        <input type="hidden" id="id-jadwal" />
+
+        <label for="nama-klien">Nama Klien</label>
+        <input type="text" id="nama-klien" required />
+
+        <label for="layanan-jadwal">Paket / Layanan</label>
+        <input type="text" id="layanan-jadwal" required />
+
+        <div class="dua-input">
+          <div>
+            <label for="tanggal-jadwal">Tanggal</label>
+            <input type="date" id="tanggal-jadwal" required />
+          </div>
+          <div>
+            <label for="jam-jadwal">Jam</label>
+            <input type="time" id="jam-jadwal" value="07:00" required />
+          </div>
+        </div>
+
+        <label for="lokasi-jadwal">Lokasi</label>
+        <input type="text" id="lokasi-jadwal" />
+
+        <div class="dua-input">
+          <div>
+            <label for="harga-jadwal">Harga (Rp)</label>
+            <input type="number" id="harga-jadwal" min="0" required />
+          </div>
+          <div>
+            <label for="status-jadwal">Status</label>
+            <select id="status-jadwal">
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
+              <option value="Belum Bayar">Belum Bayar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aksi-modal">
+          <button type="button" class="tombol tombol-garis" id="batal-jadwal">Batal</button>
+          <button type="submit" class="tombol tombol-utama">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/jadwal.js"></script>
 </body>
 </html>

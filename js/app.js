@@ -45,6 +45,9 @@ function bukaTab(namaTab) {
     rekap: "Rekap Bulanan",
   };
   ambil("judul-halaman").textContent = judul[namaTab];
+  ambil("tombol-tambah-jadwal").classList.toggle("sembunyi", namaTab !== "jadwal");
+
+  if (typeof tampilkanJadwal === "function") tampilkanJadwal();
 }
 
 // Event login
@@ -79,5 +82,8 @@ document.querySelectorAll(".item-menu").forEach((btn) => {
   btn.addEventListener("click", () => bukaTab(btn.dataset.tab));
 });
 
-// Jalankan saat halaman dibuka
-aturTampilanRole();
+// Jalankan saat halaman selesai dimuat
+document.addEventListener("DOMContentLoaded", () => {
+  ambil("filter-bulan-jadwal").value = bulanIni();
+  aturTampilanRole();
+});

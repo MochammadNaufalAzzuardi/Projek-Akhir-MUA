@@ -26,7 +26,7 @@ label {
   color: #555;
 }
 
-input {
+input, select {
   width: 100%;
   padding: 9px 10px;
   border: 1px solid #d4d4d8;
@@ -53,6 +53,17 @@ input {
   background: #fff;
   color: #333;
   border: 1px solid #d4d4d8;
+}
+
+.tombol-kecil {
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.tombol-merah {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .penuh {
@@ -206,4 +217,96 @@ input {
 .badge-abu {
   background: #e5e7eb;
   color: #333;
+}
+
+.badge-lunas { background: #e6f6ee; color: #166534; }
+.badge-dp { background: #fef3c7; color: #92400e; }
+.badge-belum { background: #fee2e2; color: #991b1b; }
+
+/* Kartu ringkasan, filter, dan tabel */
+.grid-ringkasan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.kartu span {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.kartu strong {
+  font-size: 20px;
+}
+
+.bar-filter {
+  display: grid;
+  grid-template-columns: 1fr 160px 160px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kotak-tabel {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabel th, .tabel td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabel th {
+  background: #fafafa;
+  color: #555;
+}
+
+.teks-kosong {
+  text-align: center;
+  padding: 28px;
+  color: #777;
+}
+
+.teks-hijau { color: #166534; }
+
+/* Modal form */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.isi-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  padding: 22px;
+  border-radius: 10px;
+}
+
+.dua-input {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.aksi-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
 }

@@ -138,16 +138,21 @@
         <label for="layanan-jadwal">Paket / Layanan</label>
         <input type="text" id="layanan-jadwal" required />
 
+        <label for="tanggal-jadwal">Tanggal</label>
+        <input type="date" id="tanggal-jadwal" required />
+
         <div class="dua-input">
           <div>
-            <label for="tanggal-jadwal">Tanggal</label>
-            <input type="date" id="tanggal-jadwal" required />
+            <label for="jam-mulai">Jam Mulai</label>
+            <input type="time" id="jam-mulai" value="07:00" required />
           </div>
           <div>
-            <label for="jam-jadwal">Jam</label>
-            <input type="time" id="jam-jadwal" value="07:00" required />
+            <label for="jam-selesai">Jam Selesai</label>
+            <input type="time" id="jam-selesai" value="10:00" required />
           </div>
         </div>
+
+        <p id="peringatan-bentrok" class="teks-error sembunyi"></p>
 
         <label for="lokasi-jadwal">Lokasi</label>
         <input type="text" id="lokasi-jadwal" />

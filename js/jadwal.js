@@ -1,6 +1,25 @@
 // Data jadwal di memori
 let daftarJadwal = ambilData(KUNCI_JADWAL);
 
+// Ubah jam HH:MM jadi menit agar mudah dibandingkan
+function keMenit(jam) {
+  const [h, m] = jam.split(":").map(Number);
+  return h * 60 + m;
+}
+
+// Cek apakah rentang jam bentrok di tanggal yang sama
+function cekBentrok(tanggal, mulai, selesai, idKecuali) {
+  const awalBaru = keMenit(mulai);
+  const akhirBaru = keMenit(selesai);
+
+  return daftarJadwal.find((j) => {
+    if (j.id === idKecuali || j.tanggal !== tanggal) return false;
+    const mulaiLama = j.jamMulai || j.jam || "07:00";
+    const selesaiLama = j.jamSelesai || mulaiLama;
+    return awalBaru < keMenit(selesaiLama) && akhirBaru > keMenit(mulaiLama);
+  });
+}
+
 function classBadgeStatus(status) {
   if (status === "Lunas") return "badge-lunas";
   if (status === "DP") return "badge-dp";
@@ -20,7 +39,11 @@ function tampilkanJadwal() {
       const cocokBulan = !bulan || j.tanggal.startsWith(bulan);
       return cocokKata && cocokStatus && cocokBulan;
     })
-    .sort((a, b) => (a.tanggal + a.jam).localeCompare(b.tanggal + b.jam));
+    .sort((a, b) => {
+      const jamA = a.jamMulai || a.jam || "";
+      const jamB = b.jamMulai || b.jam || "";
+      return (a.tanggal + jamA).localeCompare(b.tanggal + jamB);
+    });
 
   ambil("jumlah-jadwal").textContent = hasil.length;
   ambil("total-pemasukan-jadwal").textContent = formatRupiah(
@@ -30,10 +53,12 @@ function tampilkanJadwal() {
 
   ambil("kosong-jadwal").classList.toggle("sembunyi", hasil.length > 0);
   ambil("tabel-jadwal").innerHTML = hasil
-    .map(
-      (j) => `
+    .map((j) => {
+      const mulai = j.jamMulai || j.jam || "-";
+      const selesai = j.jamSelesai || "-";
+      return `
       <tr>
-        <td>${j.tanggal}<br><small>${j.jam}</small></td>
+        <td>${j.tanggal}<br><small>${mulai} - ${selesai}</small></td>
         <td>${j.klien}</td>
         <td>${j.layanan}</td>
         <td>${j.lokasi || "-"}</td>
@@ -43,8 +68,8 @@ function tampilkanJadwal() {
           <button class="tombol tombol-kecil tombol-garis" onclick="editJadwal('${j.id}')">Edit</button>
           <button class="tombol tombol-kecil tombol-merah" onclick="hapusJadwal('${j.id}')">Hapus</button>
         </td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join("");
 }
 
@@ -56,10 +81,12 @@ function editJadwal(id) {
   ambil("nama-klien").value = j.klien;
   ambil("layanan-jadwal").value = j.layanan;
   ambil("tanggal-jadwal").value = j.tanggal;
-  ambil("jam-jadwal").value = j.jam;
+  ambil("jam-mulai").value = j.jamMulai || j.jam || "07:00";
+  ambil("jam-selesai").value = j.jamSelesai || "10:00";
   ambil("lokasi-jadwal").value = j.lokasi;
   ambil("harga-jadwal").value = j.harga;
   ambil("status-jadwal").value = j.status;
+  ambil("peringatan-bentrok").classList.add("sembunyi");
   ambil("modal-jadwal").classList.remove("sembunyi");
 }
 
@@ -76,7 +103,9 @@ ambil("tombol-tambah-jadwal").addEventListener("click", () => {
   ambil("form-jadwal").reset();
   ambil("id-jadwal").value = "";
   ambil("tanggal-jadwal").value = hariIni();
-  ambil("jam-jadwal").value = "07:00";
+  ambil("jam-mulai").value = "07:00";
+  ambil("jam-selesai").value = "10:00";
+  ambil("peringatan-bentrok").classList.add("sembunyi");
   ambil("modal-jadwal").classList.remove("sembunyi");
 });
 
@@ -87,13 +116,31 @@ ambil("batal-jadwal").addEventListener("click", () => {
 ambil("form-jadwal").addEventListener("submit", (e) => {
   e.preventDefault();
   const id = ambil("id-jadwal").value;
+  const tanggal = ambil("tanggal-jadwal").value;
+  const jamMulai = ambil("jam-mulai").value;
+  const jamSelesai = ambil("jam-selesai").value;
+
+  if (keMenit(jamSelesai) <= keMenit(jamMulai)) {
+    ambil("peringatan-bentrok").textContent = "Jam selesai harus lebih akhir dari jam mulai.";
+    ambil("peringatan-bentrok").classList.remove("sembunyi");
+    return;
+  }
+
+  const bentrok = cekBentrok(tanggal, jamMulai, jamSelesai, id);
+  if (bentrok) {
+    ambil("peringatan-bentrok").textContent =
+      `Bentrok dengan jadwal ${bentrok.klien} (${bentrok.jamMulai} - ${bentrok.jamSelesai}).`;
+    ambil("peringatan-bentrok").classList.remove("sembunyi");
+    return;
+  }
 
   const dataBaru = {
     id: id || buatId(),
     klien: ambil("nama-klien").value.trim(),
     layanan: ambil("layanan-jadwal").value.trim(),
-    tanggal: ambil("tanggal-jadwal").value,
-    jam: ambil("jam-jadwal").value,
+    tanggal,
+    jamMulai,
+    jamSelesai,
     lokasi: ambil("lokasi-jadwal").value.trim(),
     harga: Number(ambil("harga-jadwal").value),
     status: ambil("status-jadwal").value,

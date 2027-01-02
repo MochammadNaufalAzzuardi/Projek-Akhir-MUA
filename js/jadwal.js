@@ -59,7 +59,7 @@ function tampilkanJadwal() {
       return `
       <tr>
         <td>${j.tanggal}<br><small>${mulai} - ${selesai}</small></td>
-        <td>${j.klien}</td>
+        <td>${j.klien}${j.deskripsi ? `<br><small>${j.deskripsi}</small>` : ""}</td>
         <td>${j.layanan}</td>
         <td>${j.lokasi || "-"}</td>
         <td>${formatRupiah(j.harga)}</td>
@@ -86,6 +86,7 @@ function editJadwal(id) {
   ambil("lokasi-jadwal").value = j.lokasi;
   ambil("harga-jadwal").value = j.harga;
   ambil("status-jadwal").value = j.status;
+  ambil("deskripsi-jadwal").value = j.deskripsi || "";
   ambil("peringatan-bentrok").classList.add("sembunyi");
   ambil("modal-jadwal").classList.remove("sembunyi");
 }
@@ -144,6 +145,7 @@ ambil("form-jadwal").addEventListener("submit", (e) => {
     lokasi: ambil("lokasi-jadwal").value.trim(),
     harga: Number(ambil("harga-jadwal").value),
     status: ambil("status-jadwal").value,
+    deskripsi: ambil("deskripsi-jadwal").value.trim(),
   };
 
   if (id) {
